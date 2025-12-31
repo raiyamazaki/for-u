@@ -1,0 +1,31 @@
+#playButton {
+    font-size: 18px;
+    padding: 12px 25px;
+    background-color: pink;
+    color: white;
+    border: 2px solid white;
+    border-radius: 20px;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+    z-index: 2;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+}
+
+#playButton:hover {
+    transform: translate(-50%, -50%) scale(1.1) rotate(-2deg);
+    background-color: hotpink;
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+}
+@keyframes bounce {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.15); }
+}
+
+#playButton:hover {
+    animation: bounce 0.3s ease;
+    background-color: hotpink;
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>This is for the love of my life</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden;
+    background-color: #ffe6f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    z-index: 1;
+    position: relative;
+}
+
+.message-box {
+    background-color: pink;
+    color: white;
+    padding: 25px 30px;
+    border-radius: 20px;
+    font-size: 18px;
+    max-width: 600px;
+    max-height: 70vh;
+    overflow-y: auto;
+    border: 3px solid white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+    white-space: pre-line;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.message-box.show {
+    opacity: 1;
+}
+
+/* Custom scrollbar */
+.message-box::-webkit-scrollbar {
+    width: 12px;
+}
+
+.message-box::-webkit-scrollbar-track {
+    background: #ffcce0; 
+    border-radius: 10px;
+}
+
+.message-box::-webkit-scrollbar-thumb {
+    background: #ffb6c1;
+    border-radius: 10px;
+    border: 2px solid #ffcce0;
+    position: relative;
+}
+
+/* Heart on scrollbar thumb */
+.message-box::-webkit-scrollbar-thumb::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background-color: #ffb6c1;
+    clip-path: polygon(50% 0%, 61% 15%, 75% 15%, 80% 25%, 80% 35%, 75% 45%, 50% 70%, 25% 45%, 20% 35%, 20% 25%, 25% 15%, 39% 15%);
+}
+
+/* Button styling */
+#playButton {
+    font-size: 18px;
+    padding: 12px 25px;
+    background-color: pink;
+    color: white;
+    border: 2px solid white;
+    border-radius: 20px;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: opacity 1s ease, transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    z-index: 2;
+}
+
+#playButton.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#playButton:hover {
+    background-color: #ff69b4;
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 20px rgba(255,105,180,0.6), 0 0 40px rgba(255,182,193,0.4);
+}
+
+/* Gray cat animation (hidden initially) */
+#cat {
+    position: fixed;
+    bottom: 10px;
+    right: -100px;
+    width: 80px;
+    height: 80px;
+    background-image: url('gray-cat.png'); /* your cat image */
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 3;
+    display: none; /* hidden initially */
+    animation: catMove 8s linear infinite;
+}
+
+@keyframes catMove {
+    0% { right: -100px; }
+    50% { right: calc(100% - 80px); }
+    100% { right: -100px; }
+}
+</style>
+</head>
+
+<body>
+
+<video class="bg-video" id="bgVideo" src="vid.mp4" autoplay loop muted playsinline></video>
+
+<div class="content" id="content">
+    <button id="playButton" onclick="playMusic()">Click For Surprise</button>
+
+    <div id="message" class="message-box">
+ Hiiii Babyyyy,I hope you’re reading this right now, because that means the website actually worked. 2025 was honestly so much fun, and it’s all because I met you. Everything felt different after that like even the most normal days turned into memories I’ll always want to keep. Being with you made the year feel lighter, happier, and so much more meaningful.
+
+I’ll never forget our dates at Milkpot, just sitting there together like it was our spot. You trying that pumpkin cinnamon drink that somehow tasted like nothing at all still makes me laugh, and now you’re a matcha person, like it was meant to be that way from the start. Those little moments mean more to me than you probably realize.
+
+Even on days when we had misunderstandings, or when things didn’t go perfectly, we still chose to stay. I appreciate that so much how we never gave up on each other, even when we got frustrated or said things we didn’t mean. I love that we could argue over silly things, like which movie to watch or who’s taking too long, and then laugh it off afterward. Those moments, even the tense or messy ones, made our bond stronger and showed me just how much I value you.
+
+You are perfect exactly the way you are, even when you don’t believe it yourself. I know you sometimes feel like you’re not enough, or that there are parts of you I wouldn’t like but that couldn’t be more wrong. Every part of you, even the messy or unsure parts, makes me love you more. You being human is what makes you so special to me.
+
+I hope one day you’ll let me see every side of you without holding back, because there’s nothing about you I wouldn’t want to know or love. I want to document every second of us, so one day we can look back and see how far we’ve come. And I’ll always cherish those quiet, slow moments when we look into each other’s eyes and find peace. No words will ever fully explain it, so sometimes our tears will speak for us.
+
+I look forward to more birthdays, Valentine’s dates, Christmases, New Years with you… and Chinese New Year too, Hehe I’m joking, baby.
+
+I love you so much more than I could ever fully put into words and nothing in this world even comes close to explaining it.
+    </div>
+</div>
+
+<audio id="bgMusic" src="audio.mp3" loop></audio>
+
+<div id="cat"></div>
+
+<script>
+function playMusic() {
+    const music = document.getElementById("bgMusic");
+    const message = document.getElementById("message");
+    const button = document.getElementById("playButton");
+    const video = document.getElementById("bgVideo");
+    const cat = document.getElementById("cat");
+
+    music.play();
+    video.style.opacity = "1";
+    message.classList.add("show");
+    button.classList.add("hide");
+    cat.style.display = "block"; // show cat after click
+}
+</script>
+
+</body>
+</html>
